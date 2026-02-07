@@ -12,4 +12,12 @@ export class CartComponent {
 
   items = this.cart.items$;
   total = this.cart.total$;
+
+  remove(id: number) {
+    this.cart.removeFromCart(id);
+  }
+
+  clearCart() {
+    this.cart.clear();
+  }
 }

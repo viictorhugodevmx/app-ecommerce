@@ -9,6 +9,7 @@ export class CartService {
 
   // selectors
   items$ = computed(() => this.items());
+  itemsCount$ = computed(() => this.items().length);
 
   total$ = computed(() =>
     this.items().reduce((acc, item) => acc + item.price, 0)
@@ -19,7 +20,13 @@ export class CartService {
     this.items.update(items => [...items, product]);
   }
 
+  removeFromCart(id: number) {
+    this.items.update(items => items.filter(item => item.id !== id));
+  }
+
   clear() {
     this.items.set([]);
   }
+
+
 }

@@ -8,15 +8,25 @@
       <li class="item">
         <img [src]="item.image" [alt]="item.title" />
 
-        <div>
+        <div class="info">
           <h3>{{ item.title }}</h3>
           <p>$ {{ item.price }}</p>
         </div>
+
+        <button class="remove" (click)="remove(item.id)">
+          ✕
+        </button>
       </li>
     }
   </ul>
 
-  <div class="total">
-    <strong>Total:</strong> $ {{ total() }}
+  <div class="summary">
+    <div class="total">
+      <strong>Total:</strong> $ {{ total() }}
+    </div>
+
+    <button class="clear" (click)="clearCart()">
+      Vaciar carrito
+    </button>
   </div>
 }
