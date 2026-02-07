@@ -1,0 +1,16 @@
+@if (product) {
+  <section class="detail">
+    <img [src]="product.image" [alt]="product.title" />
+
+    <div class="info">
+      <h1>{{ product.title }}</h1>
+      <p class="price">$ {{ product.price }}</p>
+
+      <button (click)="addToCart()">
+        Agregar al carrito
+      </button>
+    </div>
+  </section>
+} @else {
+  <p>Producto no encontrado</p>
+}

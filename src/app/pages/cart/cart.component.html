@@ -1,0 +1,22 @@
+<h1>Carrito</h1>
+
+@if (items().length === 0) {
+  <p>Tu carrito está vacío</p>
+} @else {
+  <ul class="list">
+    @for (item of items(); track item.id) {
+      <li class="item">
+        <img [src]="item.image" [alt]="item.title" />
+
+        <div>
+          <h3>{{ item.title }}</h3>
+          <p>$ {{ item.price }}</p>
+        </div>
+      </li>
+    }
+  </ul>
+
+  <div class="total">
+    <strong>Total:</strong> $ {{ total() }}
+  </div>
+}
